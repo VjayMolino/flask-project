@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="/upload" method="post">
+    <div class="form-group">
+        <label for="smiles">SMILES</label>
+        <input type="text" name="smiles"
+               placeholder="smiles" class="form-control"
+               ></input>
+    </div>
+    <span style="color:red;">{{ error_message }}</span>
+    <div class="form-group">
+        <label for="concentration">concentration</label>
+        <textarea name="concentration" placeholder="Concentration (in M)"
+                  class="form-control">{{ request.form['concentration'] }}</textarea>
+    </div>
+    <span style="color:red;">{{ concentration_error }}</span>
+    <div class="form-group">
+        <button type="upload" class="btn btn-primary">Upload</button>
+    </div>
+    <span style="color:red;">{{ success_message }}</span>
+    
+</form>
+{% endblock %}

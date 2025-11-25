@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="/trigger-all" method="post">
+    <button type="submit">Trigger Full Job</button>
+</form>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Smiles</th>
+      <th scope="col">Concentration</th>
+      <th scope="col">Job Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+    {% for id, smiles, conc, status in files %}
+    <tr>
+        <td>{{ id }}</td>
+        <td>{{ smiles }}</td>
+        <td>{{ conc }}</td>
+        <td> {{ status }} </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
